@@ -1,11 +1,1108 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Global Recruitment</title>
-  </head>
-  <body>
-    <h1>Global Recruitment</h1>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLOBAL RECRUITMENT &amp; TRAVELS LTD. | Govt. Approved (RL-1965)</title>
+<style>
+  :root {
+    --navy: #0A2540;
+    --blue: #0066CC;
+    --blue-dark: #004FA3;
+    --blue-light: #EFF6FF;
+    --border: #DBEAFE;
+    --gold: #D4AF37;
+    --text: #0F172A;
+    --muted: #475569;
+    --bg: #F8FAFC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #1E3A5F;
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lic-pill {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
+  .lang-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    box-shadow: 0 2px 10px rgba(10,37,64,0.05);
+  }
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 16px;
+  }
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--gold);
+  }
+  .brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #F1F5F9;
+  }
+  .nav-item {
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid #E2E8F0;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .nav-item:hover { background: var(--blue-light); border-color: #93C5FD; }
+  .nav-item.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    text-align: center;
+  }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: var(--blue-dark); }
+  .btn-white { background: #fff; color: var(--navy); }
+  .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.6); }
+  .btn-wa { background: #059669; color: #fff; }
+  main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+  .page-banner {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .page-banner h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .page-banner p { font-size: 12px; color: #DBEAFE; }
+  .hero {
+    background: linear-gradient(135deg, #0A2540 0%, #004FA3 55%, #0066CC 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(10,37,64,0.12);
+  }
+  .hero h1 { font-size: 22px; font-weight: 800; margin: 10px 0; line-height: 1.3; }
+  .hero p { font-size: 13px; color: #E2E8F0; margin-bottom: 16px; }
+  .card {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .card-blue {
+    background: var(--blue-light);
+    border: 1px solid #BFDBFE;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .stat-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-num { font-size: 18px; font-weight: 800; color: var(--blue); }
+  .stat-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 13px;
+    background: #F8FAFC;
+    color: var(--text);
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: #fff;
+  }
+  .step-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .step-tab {
+    padding: 9px 6px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #E2E8F0;
+    color: #475569;
+  }
+  .step-tab.on { background: var(--blue); color: #fff; }
+  .result-box {
+    background: #EFF6FF;
+    border: 1.5px solid var(--blue);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--navy);
+  }
+  .timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .tl-step {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #fff;
+    border: 1px solid #CBD5E1;
+    color: #64748B;
+  }
+  .tl-step.done {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .info-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .info-table td { padding: 9px 8px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+  .info-table td:first-child { font-weight: 700; color: var(--navy); width: 38%; }
+  .hidden { display: none !important; }
+  footer {
+    background: var(--navy);
+    color: #CBD5E1;
+    padding: 28px 16px 75px;
+    margin-top: 32px;
+    border-top: 4px solid var(--blue);
+    font-size: 12px;
+  }
+  .footer-inner { max-width: 1140px; margin: 0 auto; }
+  .float-wa {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: #059669;
+    color: #fff;
+    padding: 11px 16px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 12px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+    z-index: 90;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <span class="lic-pill">RL-1965 (ACTIVE)</span>
+      <span style="margin-left:6px;">Ministry of Expatriates' Welfare &amp; Overseas Employment Approved</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span>Hotline / WhatsApp: <strong>+880 1327-715323</strong></span>
+      <span>|</span>
+      <span>Naya Paltan, Dhaka-1000</span>
+      <button class="lang-btn" onclick="toggleLang()" id="langToggle">EN / বাং</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand" onclick="openPage('home')">
+        <div class="brand-logo">GR</div>
+        <div>
+          <div class="brand-name">GLOBAL RECRUITMENT &amp; TRAVELS LTD.</div>
+          <div class="brand-sub">Govt. Recruiting License: RL-1965 • Valid till 21 Dec 2029</div>
+        </div>
+      </div>
+      <button class="btn btn-blue" style="padding:8px 14px; font-size:12px;" onclick="openPage('apply')">Apply Visa</button>
+    </div>
+
+    <nav class="nav-bar">
+      <button class="nav-item active" id="nav-home" onclick="openPage('home')">Home</button>
+      <button class="nav-item" id="nav-about" onclick="openPage('about')">About &amp; License</button>
+      <button class="nav-item" id="nav-services" onclick="openPage('services')">Visa &amp; Permits</button>
+      <button class="nav-item" id="nav-air" onclick="openPage('air')">Air Tickets</button>
+      <button class="nav-item" id="nav-apply" onclick="openPage('apply')">Apply Online</button>
+      <button class="nav-item" id="nav-track" onclick="openPage('track')">Track Status</button>
+      <button class="nav-item" id="nav-contact" onclick="openPage('contact')">Contact &amp; Policies</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== PAGE 1: HOME ==================== -->
+  <section id="page-home">
+    <div class="hero">
+      <span class="lic-pill">GOVT. APPROVED AGENCY • LICENSE NO: RL-1965 • WORLDWIDE</span>
+      <h1 data-bn="GLOBAL RECRUITMENT &amp; TRAVELS LTD. — বিশ্বস্ত ওভারসিজ রিক্রুটিং ও ভিসা পোর্টাল" data-en="GLOBAL RECRUITMENT &amp; TRAVELS LTD. — Trusted Worldwide Recruitment &amp; Visa Portal">
+        GLOBAL RECRUITMENT &amp; TRAVELS LTD. — বিশ্বস্ত ওভারসিজ রিক্রুটিং ও ভিসা পোর্টাল
+      </h1>
+      <p data-bn="গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় অনুমোদিত প্রতিষ্ঠান (RL-1965)। যেকোনো দেশের (Worldwide) ওয়ার্ক পারমিট, ভিসা প্রসেসিং এবং এয়ার টিকিট সেবা দেওয়া হয়।" data-en="Approved by the Ministry of Expatriates' Welfare &amp; Overseas Employment, Government of Bangladesh (RL-1965). Worldwide work permits, visa processing, and air ticketing services.">
+        গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় অনুমোদিত প্রতিষ্ঠান (RL-1965)। যেকোনো দেশের (Worldwide) ওয়ার্ক পারমিট, ভিসা প্রসেসিং এবং এয়ার টিকিট সেবা দেওয়া হয়।
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-white" onclick="openPage('apply')">Apply Worldwide Visa / Work Permit</button>
+        <button class="btn btn-outline" onclick="openPage('air')">Book Air Ticket</button>
+        <button class="btn btn-outline" onclick="openPage('about')">Verify License (RL-1965)</button>
+      </div>
+
+      <div class="card" style="margin-top:20px; color:var(--text);">
+        <div style="font-weight:800; font-size:15px; color:var(--navy);">Worldwide Quick Visa &amp; Job Requirements Checker</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">বিশ্বের যেকোনো দেশ ও ভিসা ক্যাটাগরি বেছে নিয়ে প্রয়োজনীয় কাগজপত্র দেখুন</div>
+        <form onsubmit="runQuickSearch(event)">
+          <div class="grid-3">
+            <div>
+              <label>Citizen of</label>
+              <input type="text" id="qsCitizen" value="Bangladesh" required>
+            </div>
+            <div>
+              <label>Traveling to (Any Country Worldwide)</label>
+              <select id="qsCountry" class="world-country-select"></select>
+            </div>
+            <div>
+              <label>Visa Category</label>
+              <select id="qsCategory">
+                <option value="Work Permit">Work Permit</option>
+                <option value="Tourist">Tourist</option>
+                <option value="Student">Student</option>
+                <option value="Business">Business</option>
+                <option value="Medical">Medical</option>
+                <option value="Umrah">Umrah</option>
+                <option value="Family / Dependent">Family / Dependent</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-blue" style="width:100%; margin-top:14px;">Check Requirements</button>
+        </form>
+        <div id="qsResult" class="result-box hidden"></div>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:20px;">
+      <div class="stat-box">
+        <div class="stat-num">RL-1965</div>
+        <div class="stat-lbl">Active Govt. License (Valid till 2029)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">Worldwide</div>
+        <div class="stat-lbl">Global Destinations &amp; Work Permits</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-lbl">Transparent File &amp; Document Verification</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">Live ID</div>
+        <div class="stat-lbl">Real-Time Application Status Tracking</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">কেন GLOBAL RECRUITMENT &amp; TRAVELS LTD. বিশ্বস্ত?</h2>
+    <p class="section-sub">সরকারি অনুমোদন, সরাসরি কর্পোরেট অফিস এবং স্বচ্ছ কার্যপদ্ধতি</p>
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <strong style="color:var(--navy); font-size:14px;">১. সরকারি অনুমোদিত ও নিবন্ধিত প্রতিষ্ঠান (RL-1965)</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:5px;">প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় অনুমোদিত সক্রিয় রিক্রুটিং লাইসেন্স (মেয়াদ: ২১ ডিসেম্বর ২০২৯)। আমাদের কর্পোরেট হেড অফিস: ৪৮, নয়া পল্টন, শাহ টাওয়ার (৬ষ্ঠ তলা), ঢাকা-১০০০।</p>
+      </div>
+      <div class="card">
+        <strong style="color:var(--navy); font-size:14px;">২. কোনো গোপন চার্জ নেই ও স্বচ্ছ গাইডলাইন</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:5px;">আবেদন করার আগেই প্রতিটি ধাপ ও প্রয়োজনীয় কাগজপত্র সম্পর্কে স্পষ্ট ধারণা দেওয়া হয়। কোনো মধ্যস্বত্বভোগী ছাড়াই সরাসরি অফিসে বা অনলাইনে ফাইল জমা দেওয়া যায়।</p>
+      </div>
+      <div class="card">
+        <strong style="color:var(--navy); font-size:14px;">৩. ভিসা ও এয়ার টিকিটের আলাদা ও সুশৃঙ্খল সেবা</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:5px;">ওয়ার্ক পারমিট, ভিসা প্রসেসিং এবং আন্তর্জাতিক এয়ার টিকিটের জন্য আলাদা ডেডিকেটেড ডেস্ক ও অনলাইন আবেদন ফর্ম রয়েছে।</p>
+      </div>
+      <div class="card">
+        <strong style="color:var(--navy); font-size:14px;">৪. অনলাইন ট্র্যাকিং ও সরাসরি হটলাইন সাপোর্ট</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:5px;">আবেদন জমা দেওয়ার সাথে সাথে ইউনিক ট্র্যাকিং আইডি প্রদান করা হয় এবং +880 1327-715323 নম্বরে সরাসরি কল বা WhatsApp-এ সহায়তা পাওয়া যায়।</p>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <h2 class="section-title">৪ ধাপে কাজের প্রক্রিয়া</h2>
+      <p class="section-sub">আবেদন থেকে ফ্লাইট পর্যন্ত প্রতিটি ধাপ</p>
+      <div class="grid-4">
+        <div class="card" style="margin-bottom:0;">
+          <span style="background:var(--blue); color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:4px;">Step 1</span>
+          <div style="font-weight:800; font-size:13px; margin-top:6px;">Free Consultation</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:4px;">দেশ, ভিসা ক্যাটাগরি ও যোগ্যতা যাচাই করে সঠিক পরামর্শ।</p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <span style="background:var(--blue); color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:4px;">Step 2</span>
+          <div style="font-weight:800; font-size:13px; margin-top:6px;">Document Submission</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:4px;">পাসপোর্ট, ছবি, সিভি ও প্রয়োজনীয় কাগজপত্র যাচাই ও জমা।</p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <span style="background:var(--blue); color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:4px;">Step 3</span>
+          <div style="font-weight:800; font-size:13px; margin-top:6px;">Embassy Processing</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:4px;">নির্ধারিত নিয়ম অনুযায়ী অ্যাম্বাসি বা ভিসা সেন্টারে প্রসেসিং।</p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <span style="background:var(--blue); color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:4px;">Step 4</span>
+          <div style="font-weight:800; font-size:13px; margin-top:6px;">Visa &amp; Ticket Delivery</div>
+          <p style="font-size:12px; color:var(--muted); margin-top:4px;">ভিসা অনুমোদনের পর পাসপোর্ট হস্তান্তর ও এয়ার টিকিট সমন্বয়।</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <h2 class="section-title" style="margin-bottom:0;">ক্লায়েন্ট ও কর্মীদের অভিজ্ঞতা</h2>
+          <span style="font-size:11px; color:var(--muted);">Verified Service Feedback</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="nav-item" onclick="changeReview(-1)">‹ Prev</button>
+          <button class="nav-item" onclick="changeReview(1)">Next ›</button>
+        </div>
+      </div>
+      <div id="reviewDisplay" class="card-blue" style="padding:14px; border-radius:12px;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: ABOUT & LICENSE VERIFICATION ==================== -->
+  <section id="page-about" class="hidden">
+    <div class="page-banner">
+      <h1>About Us &amp; Official License Verification</h1>
+      <p>GLOBAL RECRUITMENT &amp; TRAVELS LTD. — Govt. Approved Recruiting &amp; Travel Consultancy</p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">সরকারি নিবন্ধন ও লাইসেন্স তথ্য (Official Credentials)</h2>
+      <p class="section-sub">যেকোনো লেনদেন বা ফাইল জমা দেওয়ার আগে প্রতিষ্ঠানের সরকারি তথ্য যাচাই করুন</p>
+      <table class="info-table">
+        <tr><td>Company Name</td><td><strong>GLOBAL RECRUITMENT &amp; TRAVELS LTD.</strong></td></tr>
+        <tr><td>Government Approval</td><td>Ministry of Expatriates' Welfare &amp; Overseas Employment Approved</td></tr>
+        <tr><td>Recruiting License (RL No)</td><td><span style="background:#DBEAFE; color:#004FA3; padding:2px 8px; border-radius:6px; font-weight:800;">RL-1965 (Status: Active)</span></td></tr>
+        <tr><td>License Validity</td><td>Valid until: <strong>21 December 2029</strong></td></tr>
+        <tr><td>Corporate Head Office</td><td>48, Naya Paltan, Shah Tower (6th Floor), Dhaka-1000, Bangladesh</td></tr>
+        <tr><td>Official Hotline &amp; WhatsApp</td><td><strong>+880 1327-715323</strong></td></tr>
+        <tr><td>Office Hours</td><td>Saturday – Thursday (10:00 AM – 7:00 PM) | Friday Closed</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">আমাদের লক্ষ্য ও অঙ্গীকার (Mission &amp; Compliance)</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+        GLOBAL RECRUITMENT &amp; TRAVELS LTD. (RL-1965) বাংলাদেশের বৈদেশিক কর্মসংস্থান ও ট্রাভেল খাতে একটি দায়িত্বশীল ও স্বচ্ছ প্রতিষ্ঠান। আমরা বিদেশগামী কর্মী, শিক্ষার্থী এবং ভ্রমণকারীদের সঠিক তথ্য, বৈধ ভিসা প্রসেসিং এবং নির্ভরযোগ্য এয়ার টিকিট সেবা দিতে প্রতিশ্রুতিবদ্ধ।
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+        <button class="btn btn-blue" onclick="openPage('services')">Explore Worldwide Countries</button>
+        <button class="btn btn-wa" onclick="openPage('contact')">Visit Naya Paltan Office</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: VISA & WORK PERMITS (WORLDWIDE) ==================== -->
+  <section id="page-services" class="hidden">
+    <div class="page-banner">
+      <h1>Worldwide Visa &amp; Work Permit Services</h1>
+      <p>বিশ্বের যেকোনো দেশের ভিসা ক্যাটাগরি ও ডকুমেন্ট চেকলিস্ট দেখুন বা সরাসরি আবেদন করুন</p>
+    </div>
+
+    <div class="card">
+      <label style="margin-top:0;">যেকোনো দেশ খুঁজুন বা নির্বাচন করুন (Search / Select Any Country Worldwide)</label>
+      <div class="grid-2">
+        <input type="text" id="countrySearchInput" oninput="renderServicesGrid()" placeholder="Type country name (e.g. Saudi Arabia, Romania, Japan, USA, Brazil...)">
+        <select id="countryQuickPick" class="world-country-select" onchange="pickCountryFromDropdown(this.value)"></select>
+      </div>
+    </div>
+
+    <div id="countryDetailPanel" class="card card-blue hidden"></div>
+
+    <div class="grid-3" id="servicesCountryGrid"></div>
+  </section>
+
+  <!-- ==================== PAGE 4: SEPARATE AIR TICKETS ==================== -->
+  <section id="page-air" class="hidden">
+    <div class="page-banner">
+      <h1>Air Tickets &amp; Flight Reservation Desk</h1>
+      <p>ভিসা আবেদন থেকে সম্পূর্ণ আলাদা—শুধুমাত্র আন্তর্জাতিক ও অভ্যন্তরীণ এয়ার টিকিটের জন্য</p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">এয়ার টিকিট বুকিং আবেদন ফর্ম</h2>
+      <p class="section-sub">ফ্লাইটের রুট ও তারিখ দিন; আমাদের টিকেট ডেস্ক থেকে দ্রুত যোগাযোগ করা হবে</p>
+      <form id="airTicketForm" onsubmit="handleAirSubmit(event)">
+        <div class="grid-2">
+          <div>
+            <label>যাত্রীর পূর্ণ নাম (পাসপোর্ট অনুযায়ী) *</label>
+            <input type="text" id="atName" required placeholder="Passenger Full Name">
+          </div>
+          <div>
+            <label>মোবাইল / WhatsApp নম্বর *</label>
+            <input type="text" id="atPhone" required placeholder="+8801XXXXXXXXX">
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label>ট্রিপের ধরন (Trip Type) *</label>
+            <select id="atTrip">
+              <option value="One Way">One Way</option>
+              <option value="Round Trip">Round Trip</option>
+              <option value="Manpower / Worker Ticket">Manpower / Worker Ticket</option>
+            </select>
+          </div>
+          <div>
+            <label>যাত্রা শুরুর স্থান (From) *</label>
+            <input type="text" id="atFrom" required placeholder="e.g. Dhaka (DAC)">
+          </div>
+          <div>
+            <label>গন্তব্য শহর / দেশ (To) *</label>
+            <input type="text" id="atTo" required placeholder="e.g. Riyadh / Dubai / Kuala Lumpur">
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label>যাত্রার তারিখ (Departure Date) *</label>
+            <input type="date" id="atDepDate" required>
+          </div>
+          <div>
+            <label>ফেরার তারিখ (Return Date - ঐচ্ছিক)</label>
+            <input type="date" id="atRetDate">
+          </div>
+          <div>
+            <label>যাত্রী সংখ্যা (Passengers) *</label>
+            <input type="number" id="atPax" value="1" min="1" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>পাসপোর্ট নম্বর (ঐচ্ছিক)</label>
+            <input type="text" id="atPassport" placeholder="Passport Number">
+          </div>
+          <div>
+            <label>ইমেইল ঠিকানা (ঐচ্ছিক)</label>
+            <input type="email" id="atEmail" placeholder="name@example.com">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-blue" style="width:100%; margin-top:16px;">Submit Air Ticket Request</button>
+      </form>
+      <div id="airResultBox" class="result-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: 3-STEP VISA & WORK PERMIT APPLICATION ==================== -->
+  <section id="page-apply" class="hidden">
+    <div class="page-banner">
+      <h1>Online Visa &amp; Work Permit Application (Worldwide)</h1>
+      <p>৩টি সহজ ধাপে যেকোনো দেশের জন্য তথ্য ও ডকুমেন্ট জমা দিন এবং ইউনিক Tracking ID সংগ্রহ করুন</p>
+    </div>
+
+    <div class="card">
+      <div class="step-tabs">
+        <div class="step-tab on" id="badgeStep1">Step 1: Personal Info</div>
+        <div class="step-tab" id="badgeStep2">Step 2: Passport &amp; Travel</div>
+        <div class="step-tab" id="badgeStep3">Step 3: Documents &amp; CV</div>
+      </div>
+
+      <form id="visaAppForm" onsubmit="handleVisaSubmit(event)">
+        <div id="formStep1">
+          <label>পূর্ণ নাম (পাসপোর্ট অনুযায়ী) *</label>
+          <input type="text" id="vFullName" required placeholder="Full Name as per Passport">
+          <div class="grid-2">
+            <div>
+              <label>মোবাইল নম্বর *</label>
+              <input type="text" id="vMobile" required placeholder="+8801XXXXXXXXX">
+            </div>
+            <div>
+              <label>ইমেইল *</label>
+              <input type="email" id="vEmail" required placeholder="name@example.com">
+            </div>
+          </div>
+          <label>বর্তমান ঠিকানা *</label>
+          <input type="text" id="vAddress" required placeholder="Present Address">
+          <button type="button" class="btn btn-blue" style="width:100%; margin-top:16px;" onclick="switchFormStep(2)">Next: Step 2 →</button>
+        </div>
+
+        <div id="formStep2" class="hidden">
+          <div class="grid-2">
+            <div>
+              <label>পাসপোর্ট নম্বর *</label>
+              <input type="text" id="vPassportNo" required placeholder="A00000000">
+            </div>
+            <div>
+              <label>পাসপোর্ট মেয়াদ উত্তীর্ণের তারিখ *</label>
+              <input type="date" id="vPassportExp" required>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label>গন্তব্য দেশ (Any Country Worldwide) *</label>
+              <select id="vCountry" class="world-country-select"></select>
+            </div>
+            <div>
+              <label>ভিসার ধরন *</label>
+              <select id="vCategory">
+                <option value="Work Permit">Work Permit</option>
+                <option value="Tourist">Tourist</option>
+                <option value="Student">Student</option>
+                <option value="Business">Business</option>
+                <option value="Medical">Medical</option>
+                <option value="Umrah">Umrah</option>
+                <option value="Family / Dependent">Family / Dependent</option>
+              </select>
+            </div>
+            <div>
+              <label>সম্ভাব্য ভ্রমণের তারিখ *</label>
+              <input type="date" id="vTravelDate" required>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <button type="button" class="nav-item" style="flex:1; padding:10px;" onclick="switchFormStep(1)">← Previous</button>
+            <button type="button" class="btn btn-blue" style="flex:1;" onclick="switchFormStep(3)">Next: Step 3 →</button>
+          </div>
+        </div>
+
+        <div id="formStep3" class="hidden">
+          <label>পাসপোর্ট স্ক্যান কপি (PDF/JPG) *</label>
+          <input type="file" id="vFilePassport" accept=".pdf,.jpg,.jpeg,.png" required>
+          <label>সদ্য তোলা ছবি (JPG/PNG) *</label>
+          <input type="file" id="vFilePhoto" accept=".jpg,.jpeg,.png" required>
+          <label>সিভি (CV / Resume) ও প্রয়োজনীয় কাগজপত্র আপলোড *</label>
+          <input type="file" id="vFileDocs" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" multiple required>
+
+          <div id="extraDocsWrap"></div>
+          <button type="button" class="nav-item" style="width:100%; margin-top:10px;" onclick="addExtraDoc()">+ Add Another Document / CV File</button>
+
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <button type="button" class="nav-item" style="flex:1; padding:10px;" onclick="switchFormStep(2)">← Previous</button>
+            <button type="submit" class="btn btn-blue" style="flex:1;">Submit Visa Application</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="visaResultBox" class="result-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: LIVE TRACKING ==================== -->
+  <section id="page-track" class="hidden">
+    <div class="page-banner">
+      <h1>Live Application &amp; Passport Tracking</h1>
+      <p>আপনার Tracking ID দিয়ে আবেদনের সর্বশেষ অবস্থা যাচাই করুন</p>
+    </div>
+
+    <div class="card">
+      <form onsubmit="handleTrack(event)">
+        <div class="grid-2">
+          <div>
+            <label>Tracking ID *</label>
+            <input type="text" id="trId" required placeholder="e.g. GRTL-2026-1045">
+          </div>
+          <div>
+            <label>Passport Number (Optional)</label>
+            <input type="text" id="trPass" placeholder="Passport No">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-blue" style="width:100%; margin-top:14px;">Track Application</button>
+      </form>
+      <div id="trackResultBox" class="result-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 7: CONTACT & LEGAL POLICIES ==================== -->
+  <section id="page-contact" class="hidden">
+    <div class="page-banner">
+      <h1>Contact Corporate Office &amp; Legal Policies</h1>
+      <p>48, Naya Paltan, Shah Tower (6th Floor), Dhaka-1000 | +880 1327-715323</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="section-title">কর্পোরেট হেড অফিস</h2>
+        <p style="font-size:13px; margin-bottom:6px;"><strong>Company Name:</strong> GLOBAL RECRUITMENT &amp; TRAVELS LTD.</p>
+        <p style="font-size:13px; margin-bottom:6px;"><strong>Recruiting License:</strong> RL-1965 (Active | Valid until: 21 December 2029)</p>
+        <p style="font-size:13px; margin-bottom:6px;"><strong>Address:</strong> 48, Naya Paltan, Shah Tower (6th Floor), Dhaka-1000, Bangladesh</p>
+        <p style="font-size:13px; margin-bottom:6px;"><strong>Official Hotline &amp; WhatsApp:</strong> +880 1327-715323</p>
+        <p style="font-size:13px; margin-bottom:14px;"><strong>Office Hours:</strong> Saturday – Thursday (10:00 AM – 7:00 PM)</p>
+        <a href="https://wa.me/8801327715323" target="_blank" class="btn btn-wa">Chat on WhatsApp (+880 1327-715323)</a>
+      </div>
+
+      <div class="card" style="padding:10px;">
+        <iframe
+          title="Naya Paltan Dhaka Office Map"
+          src="https://maps.google.com/maps?q=Naya%20Paltan%2C%20Dhaka-1000%2C%20Bangladesh&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          style="width:100%; height:240px; border:0; border-radius:12px;"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Privacy Policy</h2>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">
+        At GLOBAL RECRUITMENT &amp; TRAVELS LTD. (Recruiting License No: RL-1965), we strictly protect your personal data. Information collected (name, passport, NID, medical/financial documents) is stored on SSL-encrypted servers and used solely for visa processing, overseas recruitment, flight bookings, and status updates. We never share your documents with any unauthorized third party except the respective embassies or authorized visa centers.
+      </p>
+
+      <h2 class="section-title">Refund &amp; Cancellation Policy</h2>
+      <p style="font-size:12px; color:var(--muted);">
+        Once an application and fee are submitted to the embassy or visa center, government/embassy fees are strictly non-refundable regardless of the visa outcome. If cancelled before embassy submission, 80% of the agency service charge is refundable within 7 working days. Air ticket refunds follow respective airline rules.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div>
+        <div style="font-weight:800; color:#fff; font-size:14px; margin-bottom:4px;">GLOBAL RECRUITMENT &amp; TRAVELS LTD.</div>
+        <p>Ministry of Expatriates' Welfare &amp; Overseas Employment Approved</p>
+        <p>Recruiting License: <strong>RL-1965</strong> (Active | Valid till 21 Dec 2029)</p>
+      </div>
+      <div>
+        <div style="font-weight:800; color:#fff; font-size:14px; margin-bottom:4px;">Corporate Head Office</div>
+        <p>48, Naya Paltan, Shah Tower (6th Floor), Dhaka-1000, Bangladesh</p>
+        <p>Hotline &amp; WhatsApp: <strong>+880 1327-715323</strong></p>
+      </div>
+      <div>
+        <div style="font-weight:800; color:#fff; font-size:14px; margin-bottom:4px;">Quick Pages</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="javascript:void(0)" onclick="openPage('about')" style="color:#93C5FD;">About &amp; License</a>
+          <a href="javascript:void(0)" onclick="openPage('services')" style="color:#93C5FD;">Visa &amp; Permits</a>
+          <a href="javascript:void(0)" onclick="openPage('air')" style="color:#93C5FD;">Air Tickets</a>
+          <a href="javascript:void(0)" onclick="openPage('track')" style="color:#93C5FD;">Track Status</a>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:11px; color:#94A3B8; border-top:1px solid #1E3A5F; padding-top:12px;">
+      <strong>Disclaimer:</strong> GLOBAL RECRUITMENT &amp; TRAVELS LTD. (RL-1965) is a government-approved recruiting and travel consultancy company located at 48, Naya Paltan, Shah Tower (6th Floor), Dhaka-1000. We are not affiliated with any foreign government or embassy. Final visa approval and processing times depend solely on the respective embassies.
+    </p>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801327715323" target="_blank" class="float-wa">WhatsApp: +880 1327-715323</a>
+
+<script>
+  const allWorldCountries = [
+    "Saudi Arabia", "UAE / Dubai", "Malaysia", "Singapore", "Qatar", "Oman", "Kuwait", "Bahrain",
+    "Europe / Schengen", "UK", "Canada", "Australia", "United States (USA)", "Japan", "South Korea",
+    "Romania", "Croatia", "Serbia", "Poland", "Hungary", "Italy", "Germany", "France", "Spain", "Portugal",
+    "Netherlands", "Belgium", "Austria", "Sweden", "Norway", "Denmark", "Finland", "Ireland", "Greece",
+    "Turkey", "Maldives", "Thailand", "Vietnam", "Indonesia", "Brunei", "Hong Kong", "China", "India",
+    "Nepal", "Sri Lanka", "Jordan", "Lebanon", "Egypt", "Morocco", "South Africa", "Kenya", "Nigeria",
+    "Brazil", "Argentina", "Mexico", "New Zealand", "Switzerland", "Cyprus", "Malta", "Bulgaria", "Czechia",
+    "Slovakia", "Slovenia", "Estonia", "Latvia", "Lithuania", "Luxembourg", "Iceland", "Israel", "Iran",
+    "Iraq", "Pakistan", "Afghanistan", "Myanmar", "Cambodia", "Laos", "Philippines", "Taiwan", "Macau",
+    "Mauritius", "Seychelles", "Tanzania", "Uganda", "Ghana", "Ethiopia", "Tunisia", "Algeria", "Chile",
+    "Colombia", "Peru", "Uruguay", "Costa Rica", "Panama", "Jamaica", "Bahamas", "Barbados", "Fiji"
+  ];
+
+  const featuredDetails = {
+    "Saudi Arabia": { validity: "1 - 2 Years", docs: ["Passport (6+ months validity)", "Recent Photo", "NID", "Police Clearance", "Medical Report / Bank Statement", "CV / Resume"] },
+    "UAE / Dubai": { validity: "2 Years", docs: ["Passport", "Photo", "NID", "Police Clearance", "Medical Report", "CV / Resume"] },
+    "Malaysia": { validity: "1 - 2 Years", docs: ["Passport", "Photo", "NID", "Police Clearance", "Medical Report", "CV / Resume"] },
+    "Singapore": { validity: "1 - 2 Years", docs: ["Passport", "Photo", "NID", "Police Clearance", "Medical / Bank Statement", "CV / Resume"] },
+    "Qatar": { validity: "1 - 2 Years", docs: ["Passport", "Photo", "NID", "Police Clearance", "Medical Report", "CV / Resume"] },
+    "Oman": { validity: "2 Years", docs: ["Passport", "Photo", "NID", "Police Clearance", "Medical Report", "CV / Resume"] },
+    "Europe / Schengen": { validity: "Up to 90 Days / Work", docs: ["Passport", "Photo", "NID", "Police Clearance", "Bank Statement / Medical", "CV / Resume"] },
+    "UK": { validity: "6 Months - 2 Years", docs: ["Passport", "Photo", "NID", "Bank Statement", "Supporting Documents", "CV / Resume"] },
+    "Canada": { validity: "Study / Work / Visit", docs: ["Passport", "Photo", "NID", "Police Clearance", "Bank Statement", "CV / Resume"] }
+  };
+
+  function getCountryInfo(countryName) {
+    if (featuredDetails[countryName]) {
+      return { name: countryName, ...featuredDetails[countryName] };
+    }
+    return {
+      name: countryName,
+      validity: "As per Visa Category & Embassy Rules",
+      docs: [
+        "Valid Passport (6+ months validity)",
+        "Recent Passport-size Photograph",
+        "NID / Birth Certificate Copy",
+        "Police Clearance Certificate (where applicable)",
+        "CV / Resume & Supporting Documents (Work/Study/Travel)",
+        "Medical / Bank Statement (as required by embassy)"
+      ]
+    };
+  }
+
+  const reviews = [
+    { name: "Md. Tariqul Islam", role: "Work Permit — Malaysia", text: "সরকারি লাইসেন্সপ্রাপ্ত প্রতিষ্ঠান (RL-1965) হওয়ায় শুরু থেকেই সব কাগজপত্র ও প্রক্রিয়া সম্পর্কে পরিষ্কার ধারণা পেয়েছি।" },
+    { name: "Farhana Akter", role: "Visa Processing — UAE / Dubai", text: "অনলাইনে ফর্ম পূরণ করে ইউনিক ট্র্যাকিং আইডির মাধ্যমে সহজেই আবেদনের বর্তমান অবস্থা দেখতে পেরেছি।" },
+    { name: "Kamrul Hasan", role: "Overseas Employment — Saudi Arabia", text: "নয়া পল্টন কর্পোরেট অফিস ও হটলাইন সাপোর্টের মাধ্যমে ডকুমেন্ট যাচাই ও ফ্লাইট সমন্বয় খুব সহজ হয়েছে।" }
+  ];
+
+  const stages = [
+    "Application Received",
+    "Documents Verified",
+    "Submitted to Embassy",
+    "Visa Approved",
+    "Ready for Delivery"
+  ];
+
+  let currentReview = 0;
+  let lang = 'bn';
+
+  function populateCountryDropdowns() {
+    const optionsHtml = allWorldCountries.map(c => `<option value="${c}">${c}</option>`).join('');
+    document.querySelectorAll('.world-country-select').forEach(sel => {
+      sel.innerHTML = optionsHtml;
+    });
+  }
+
+  function toggleLang() {
+    lang = lang === 'bn' ? 'en' : 'bn';
+    document.getElementById('langToggle').innerText = lang === 'bn' ? 'EN / বাং' : 'বাং / EN';
+    document.querySelectorAll('[data-bn]').forEach(el => {
+      el.innerText = el.getAttribute('data-' + lang);
+    });
+  }
+
+  function openPage(pageId) {
+    ['home', 'about', 'services', 'air', 'apply', 'track', 'contact'].forEach(p => {
+      document.getElementById('page-' + p).classList.add('hidden');
+      document.getElementById('nav-' + p).classList.remove('active');
+    });
+    document.getElementById('page-' + pageId).classList.remove('hidden');
+    document.getElementById('nav-' + pageId).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function renderServicesGrid() {
+    const q = (document.getElementById('countrySearchInput')?.value || '').trim().toLowerCase();
+    const filtered = allWorldCountries.filter(c => c.toLowerCase().includes(q));
+    const listToShow = q ? filtered : filtered.slice(0, 24);
+    const grid = document.getElementById('servicesCountryGrid');
+
+    grid.innerHTML = listToShow.map(name => {
+      const info = getCountryInfo(name);
+      return `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:16px; color:var(--navy);">${info.name}</strong>
+            <span style="font-size:10px; font-weight:800; background:var(--blue-light); color:var(--blue); padding:2px 8px; border-radius:20px;">RL-1965</span>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:10px;"><strong>Visa Validity:</strong> ${info.validity}</p>
+          <div style="display:flex; gap:8px;">
+            <button class="nav-item" style="flex:1;" onclick="viewChecklistByName('${info.name.replace(/'/g, "\\'")}')">Checklist</button>
+            <button class="btn btn-blue" style="flex:1; padding:8px;" onclick="startVisaFor('${info.name.replace(/'/g, "\\'")}')">Apply</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function pickCountryFromDropdown(countryName) {
+    if (!countryName) return;
+    viewChecklistByName(countryName);
+  }
+
+  function viewChecklistByName(countryName) {
+    const c = getCountryInfo(countryName);
+    const panel = document.getElementById('countryDetailPanel');
+    panel.classList.remove('hidden');
+    panel.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <strong style="font-size:15px; color:var(--navy);">${c.name} — Required Documents Checklist</strong>
+        <button class="btn btn-blue" style="padding:7px 14px; font-size:12px;" onclick="startVisaFor('${c.name.replace(/'/g, "\\'")}')">Apply for ${c.name}</button>
+      </div>
+      <p style="font-size:12px; margin-bottom:6px;"><strong>Visa Validity:</strong> ${c.validity}</p>
+      <ul style="padding-left:18px; font-size:12px; color:var(--text);">
+        ${c.docs.map(d => `<li>${d}</li>`).join('')}
+      </ul>
+    `;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function startVisaFor(countryName, catName) {
+    const vSel = document.getElementById('vCountry');
+    if (vSel) {
+      if (!Array.from(vSel.options).some(o => o.value === countryName)) {
+        const opt = document.createElement('option');
+        opt.value = countryName;
+        opt.textContent = countryName;
+        vSel.appendChild(opt);
+      }
+      vSel.value = countryName;
+    }
+    if (catName) document.getElementById('vCategory').value = catName;
+    openPage('apply');
+    switchFormStep(1);
+  }
+
+  function runQuickSearch(e) {
+    e.preventDefault();
+    const citizen = document.getElementById('qsCitizen').value.trim() || 'Bangladesh';
+    const country = document.getElementById('qsCountry').value;
+    const category = document.getElementById('qsCategory').value;
+    const found = getCountryInfo(country);
+
+    const out = document.getElementById('qsResult');
+    out.classList.remove('hidden');
+    out.innerHTML = `
+      <div style="font-weight:800; font-size:14px; color:var(--blue); margin-bottom:6px;">
+        Requirements: ${citizen} ➔ ${country} (${category})
+      </div>
+      <div style="margin-bottom:4px;"><strong>Visa Validity:</strong> ${found.validity}</div>
+      <div style="margin-bottom:10px;"><strong>Documents Checklist:</strong> ${found.docs.join(', ')}</div>
+      <button type="button" class="btn btn-blue" onclick="startVisaFor('${country.replace(/'/g, "\\'")}', '${category}')">Apply for ${country} (${category}) →</button>
+    `;
+  }
+
+  function renderReviewBox() {
+    const r = reviews[currentReview];
+    document.getElementById('reviewDisplay').innerHTML = `
+      <p style="font-size:13px; font-style:italic; color:var(--navy); margin-bottom:6px;">"${r.text}"</p>
+      <div style="font-weight:800; font-size:12px; color:var(--blue);">${r.name}</div>
+      <div style="font-size:11px; color:var(--muted);">${r.role}</div>
+    `;
+  }
+
+  function changeReview(dir) {
+    currentReview = (currentReview + dir + reviews.length) % reviews.length;
+    renderReviewBox();
+  }
+
+  function switchFormStep(step) {
+    [1, 2, 3].forEach(n => {
+      document.getElementById('formStep' + n).classList.toggle('hidden', n !== step);
+      document.getElementById('badgeStep' + n).classList.toggle('on', n === step);
+    });
+  }
+
+  function addExtraDoc() {
+    const wrap = document.getElementById('extraDocsWrap');
+    const div = document.createElement('div');
+    div.style.marginTop = '8px';
+    div.innerHTML = `
+      <input type="text" class="ex-title" placeholder="Document Name (e.g. NID / Police Clearance)" style="margin-bottom:4px;">
+      <input type="file" class="ex-file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+    `;
+    wrap.appendChild(div);
+  }
+
+  function handleVisaSubmit(e) {
+    e.preventDefault();
+    const tid = 'GRTL-2026-' + Math.floor(1000 + Math.random() * 9000);
+    const fullName = document.getElementById('vFullName').value.trim();
+    const mobile = document.getElementById('vMobile').value.trim();
+    const email = document.getElementById('vEmail').value.trim();
+    const address = document.getElementById('vAddress').value.trim();
+    const passportNo = document.getElementById('vPassportNo').value.trim().toUpperCase();
+    const passportExpiry = document.getElementById('vPassportExp').value;
+    const country = document.getElementById('vCountry').value;
+    const visaType = document.getElementById('vCategory').value;
+    const travelDate = document.getElementById('vTravelDate').value;
+
+    const filesList = [];
+    const f1 = document.getElementById('vFilePassport').files[0];
+    const f2 = document.getElementById('vFilePhoto').files[0];
+    const f3 = Array.from(document.getElementById('vFileDocs').files || []);
+    if (f1) filesList.push({ label: 'Passport Copy', name: f1.name });
+    if (f2) filesList.push({ label: 'Recent Photo', name: f2.name });
+    f3.forEach(f => filesList.push({ label: 'CV / Document', name: f.name }));
+
+    document.querySelectorAll('#extraDocsWrap > div').forEach((box, idx) => {
+      const lbl = box.querySelector('.ex-title').value.trim() || ('Additional Doc ' + (idx + 1));
+      const fl = box.querySelector('.ex-file').files[0];
+      if (fl) filesList.push({ label: lbl, name: fl.name });
+    });
+
+    const record = {
+      trackingId: tid,
+      fullName, mobile, email, address,
+      passportNo, passportExpiry, country, visaType, travelDate,
+      filesList,
+      stageIndex: 0,
+      status: stages[0],
+      submittedAt: new Date().toLocaleString()
+    };
+
+    const db = JSON.parse(localStorage.getItem('grtl_applications') || '{}');
+    db[tid] = record;
+    localStorage.setItem('grtl_applications', JSON.stringify(db));
+
+    const res = document.getElementById('visaResultBox');
+    res.classList.remove('hidden');
+    res.innerHTML = `
+      <strong style="font-size:15px; color:var(--blue);">Visa Application Submitted Successfully!</strong><br>
+      <p style="margin:6px 0;">Dear ${fullName}, your application for ${country} has been received by GLOBAL RECRUITMENT &amp; TRAVELS LTD. (RL-1965). Your Tracking ID is <strong>${tid}</strong>.</p>
+      <button type="button" class="btn btn-blue" style="margin-top:6px;" onclick="document.getElementById('trId').value='${tid}'; openPage('track');">Track This Application →</button>
+    `;
+    document.getElementById('visaAppForm').reset();
+    document.getElementById('extraDocsWrap').innerHTML = '';
+    switchFormStep(1);
+  }
+
+  function handleAirSubmit(e) {
+    e.preventDefault();
+    const refId = 'GRTL-TKT-' + Math.floor(1000 + Math.random() * 9000);
+    const name = document.getElementById('atName').value.trim();
+    const phone = document.getElementById('atPhone').value.trim();
+    const trip = document.getElementById('atTrip').value;
+    const from = document.getElementById('atFrom').value.trim();
+    const to = document.getElementById('atTo').value.trim();
+    const dep = document.getElementById('atDepDate').value;
+    const ret = document.getElementById('atRetDate').value || 'N/A';
+    const pax = document.getElementById('atPax').value;
+
+    const tktDb = JSON.parse(localStorage.getItem('grtl_air_tickets') || '{}');
+    tktDb[refId] = { ticketId: refId, passenger: name, phone, tripType: trip, fromCity: from, toCity: to, depDate: dep, retDate: ret, passengers: pax, submittedAt: new Date().toLocaleString() };
+    localStorage.setItem('grtl_air_tickets', JSON.stringify(tktDb));
+
+    const box = document.getElementById('airResultBox');
+    box.classList.remove('hidden');
+    box.innerHTML = `
+      <strong style="font-size:15px; color:var(--blue);">Air Ticket Request Received!</strong><br>
+      <p style="margin:6px 0;">Passenger: <strong>${name}</strong> | Route: <strong>${from} ➔ ${to}</strong> (${trip}, Date: ${dep})<br>Reference ID: <strong>${refId}</strong></p>
+    `;
+    document.getElementById('airTicketForm').reset();
+  }
+
+  function handleTrack(e) {
+    e.preventDefault();
+    const tid = document.getElementById('trId').value.trim().toUpperCase();
+    const pno = document.getElementById('trPass').value.trim().toUpperCase();
+    const db = JSON.parse(localStorage.getItem('grtl_applications') || '{}');
+    const rec = db[tid];
+    const out = document.getElementById('trackResultBox');
+    out.classList.remove('hidden');
+
+    if (!rec || (pno && rec.passportNo !== pno)) {
+      out.innerHTML = `<strong style="color:#DC2626;">No application found for Tracking ID: ${tid}</strong>`;
+      return;
+    }
+
+    const tlHtml = stages.map((s, i) => `<span class="tl-step ${i <= (rec.stageIndex || 0) ? 'done' : ''}">${s}</span>`).join('');
+    out.innerHTML = `
+      <div style="font-weight:800; font-size:15px; color:var(--blue);">${rec.trackingId} — ${rec.status}</div>
+      <div class="timeline">${tlHtml}</div>
+      <div style="font-size:12px; margin-top:6px;">
+        <strong>Applicant:</strong> ${rec.fullName} | <strong>Passport:</strong> ${rec.passportNo}<br>
+        <strong>Destination:</strong> ${rec.country} (${rec.visaType}) | <strong>Travel Date:</strong> ${rec.travelDate}<br>
+        <strong>Uploaded Documents (${rec.filesList.length}):</strong> ${rec.filesList.map(f => f.label + ' (' + f.name + ')').join(', ')}
+      </div>
+    `;
+  }
+
+  populateCountryDropdowns();
+  renderServicesGrid();
+  renderReviewBox();
+</script>
+</body>
+              </html>
