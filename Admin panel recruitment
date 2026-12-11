@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | GLOBAL RECRUITMENT &amp; TRAVELS LTD. (RL-1965)</title>
+<style>
+  :root {
+    --exec-dark: #07192F;
+    --exec-navy: #0E2B4E;
+    --exec-accent: #184E8A;
+    --gold-bright: #E8C15A;
+    --gold-deep: #C59B27;
+    --gold-tint: #FBF4DF;
+    --pearl-bg: #F6F4EF;
+    --pearl-card: #FFFFFF;
+    --pearl-soft: #FAF8F3;
+    --border-tone: #E4DEC9;
+    --ink: #112033;
+    --ink-muted: #526378;
+    --emerald: #0E7A56;
+    --danger: #B91C1C;
+    --shadow-card: 0 8px 24px rgba(7, 25, 47, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+    background: var(--pearl-bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding-bottom: 40px;
+  }
+  .topbar {
+    background: linear-gradient(90deg, var(--exec-dark), var(--exec-navy) 65%, var(--exec-accent));
+    color: #fff;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--gold-bright);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge-gold {
+    background: linear-gradient(135deg, #F3D47B, var(--gold-bright), var(--gold-deep));
+    color: var(--exec-dark);
+    font-weight: 800;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 18px auto;
+    padding: 0 14px;
+  }
+  .card {
+    background: var(--pearl-card);
+    border: 1px solid var(--border-tone);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .card-soft {
+    background: var(--pearl-soft);
+    border: 1px solid var(--border-tone);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .stat {
+    background: linear-gradient(180deg, #FFFFFF, var(--pearl-soft));
+    border: 1px solid var(--border-tone);
+    border-top: 3px solid var(--gold-deep);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .stat-val { font-size: 20px; font-weight: 900; color: var(--exec-navy); }
+  .stat-lbl { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--exec-navy);
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+  input, select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #D9D1BA;
+    border-radius: 10px;
+    font-size: 13px;
+    background: var(--pearl-soft);
+    color: var(--ink);
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--gold-deep);
+    background: #fff;
+  }
+  .btn {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+  }
+  .btn-navy {
+    background: linear-gradient(135deg, var(--exec-navy), var(--exec-dark));
+    color: var(--gold-bright);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #F3D47B, var(--gold-bright));
+    color: var(--exec-dark);
+  }
+  .btn-green { background: var(--emerald); color: #fff; }
+  .btn-red { background: var(--danger); color: #fff; }
+  .btn-light {
+    background: var(--pearl-soft);
+    color: var(--exec-navy);
+    border: 1px solid var(--border-tone);
+  }
+  .app-item {
+    border: 1px solid var(--border-tone);
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .hidden { display: none !important; }
+  .msg-ok {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #065F46;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .msg-err {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    font-size: 12px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <span class="badge-gold">ADMIN • RL-1965</span>
+      <strong style="margin-left:8px; font-size:13px;">GLOBAL RECRUITMENT &amp; TRAVELS LTD.</strong>
+      <div style="font-size:11px; color:#E7E1D2;">48, Naya Paltan, Shah Tower (6th Floor), Dhaka-1000 | +880 1327-715323 | Valid till 21 Dec 2029</div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <a href="index.html" class="btn btn-light">Public Site (index.html)</a>
+      <button id="lockBtn" class="btn btn-gold hidden" onclick="lockAdmin()">Lock Panel</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- PIN LOGIN CARD -->
+  <div id="loginCard" class="card" style="max-width:440px; margin:36px auto;">
+    <span class="badge-gold">PROTECTED ACCESS</span>
+    <h1 style="font-size:19px; font-weight:900; color:var(--exec-dark); margin-top:8px;">Admin Panel Login</h1>
+    <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">আবেদন ও টিকিটের তথ্য দেখতে অ্যাডমিন PIN দিন (ডিফল্ট PIN: <strong>1965</strong>)।</p>
+    <form onsubmit="unlockAdmin(event)">
+      <label>Admin PIN</label>
+      <input type="password" id="pinInput" required placeholder="Enter PIN (default: 1965)">
+      <button type="submit" class="btn btn-navy" style="width:100%; margin-top:14px; padding:11px;">Unlock Admin Dashboard</button>
+    </form>
+    <div id="loginMsg" class="msg-err hidden"></div>
+  </div>
+
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="adminDashboard" class="hidden">
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="stat">
+        <div class="stat-val" id="statTotalApps">0</div>
+        <div class="stat-lbl">Total Visa Applications</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="statApproved">0</div>
+        <div class="stat-lbl">Visa Approved / Ready</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="statAirTickets">0</div>
+        <div class="stat-lbl">Air Ticket Requests</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">21 Dec 2029</div>
+        <div class="stat-lbl">License RL-1965 Validity</div>
+      </div>
+    </div>
+
+    <!-- GOOGLE SHEET / APPS SCRIPT SYNC -->
+    <div class="card">
+      <h2 style="font-size:16px; font-weight:900; color:var(--exec-dark);">Google Sheets / Apps Script Sync</h2>
+      <p style="font-size:12px; color:var(--ink-muted); margin-top:2px;">আপনার Google Apps Script Web App URL (<code>https://script.google.com/macros/s/.../exec</code>) সেভ করে আবেদন সিঙ্ক করতে পারেন।</p>
+      <div class="grid-2" style="margin-top:8px;">
+        <input type="url" id="sheetWebAppUrl" placeholder="https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-navy" onclick="saveSheetUrl()">Save URL</button>
+          <button type="button" class="btn btn-green" onclick="syncAppsToSheet()">Sync to Sheet</button>
+        </div>
+      </div>
+      <div id="sheetSyncMsg" class="hidden"></div>
+    </div>
+
+    <!-- ADD / EDIT APPLICATION -->
+    <div class="card">
+      <h2 style="font-size:16px; font-weight:900; color:var(--exec-dark); margin-bottom:6px;">Add / Update Visa Application</h2>
+      <form id="adminAppForm" onsubmit="saveAdminApp(event)">
+        <div class="grid-3">
+          <div>
+            <label>Tracking ID *</label>
+            <input type="text" id="admTid" required placeholder="e.g. GRTL-2026-1045">
+          </div>
+          <div>
+            <label>Applicant Full Name *</label>
+            <input type="text" id="admName" required placeholder="Full Name">
+          </div>
+          <div>
+            <label>Mobile / WhatsApp *</label>
+            <input type="text" id="admMobile" required placeholder="+8801XXXXXXXXX">
+          </div>
+        </div>
+        <div class="grid-3">
+          <div>
+            <label>Passport Number *</label>
+            <input type="text" id="admPassport" required placeholder="A00000000">
+          </div>
+          <div>
+            <label>Destination Country *</label>
+            <input type="text" id="admCountry" required placeholder="e.g. Saudi Arabia, Malaysia, UK">
+          </div>
+          <div>
+            <label>Visa Category *</label>
+            <input type="text" id="admCategory" value="Work Permit" required>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Travel Date</label>
+            <input type="date" id="admTravelDate">
+          </div>
+          <div>
+            <label>Current Stage *</label>
+            <select id="admStage">
+              <option value="0">1. Application Received</option>
+              <option value="1">2. Documents Verified</option>
+              <option value="2">3. Submitted to Embassy</option>
+              <option value="3">4. Visa Approved</option>
+              <option value="4">5. Ready for Delivery</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+          <button type="submit" class="btn btn-navy">Save Application</button>
+          <button type="button" class="btn btn-light" onclick="clearAdminForm()">Clear Form</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- SEARCH & APPLICATIONS LIST -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="font-size:16px; font-weight:900; color:var(--exec-dark);">Visa Applications List</h2>
+        <input type="text" id="appSearch" oninput="renderApplications()" placeholder="Search by Tracking ID, Name, Passport, or Country..." style="max-width:340px; margin-top:0;">
+      </div>
+      <div id="applicationsList"></div>
+    </div>
+
+    <!-- AIR TICKET REQUESTS -->
+    <div class="card">
+      <h2 style="font-size:16px; font-weight:900; color:var(--exec-dark); margin-bottom:12px;">Air Ticket Requests</h2>
+      <div id="airTicketsList"></div>
+    </div>
+
+    <!-- CHANGE PIN -->
+    <div class="card">
+      <h2 style="font-size:16px; font-weight:900; color:var(--exec-dark);">Change Admin PIN</h2>
+      <div class="grid-2" style="margin-top:8px;">
+        <input type="password" id="newPinInput" placeholder="New 4+ digit PIN">
+        <button type="button" class="btn btn-gold" onclick="updateAdminPin()">Update PIN</button>
+      </div>
+      <div id="pinChangeMsg" class="hidden"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const stagesList = [
+    "Application Received",
+    "Documents Verified",
+    "Submitted to Embassy",
+    "Visa Approved",
+    "Ready for Delivery"
+  ];
+
+  function getSavedPin() {
+    return localStorage.getItem("grtl_admin_pin") || "1965";
+  }
+
+  function unlockAdmin(e) {
+    e.preventDefault();
+    const entered = document.getElementById("pinInput").value.trim();
+    const msg = document.getElementById("loginMsg");
+    if (entered === getSavedPin()) {
+      sessionStorage.setItem("grtl_admin_auth", "1");
+      msg.classList.add("hidden");
+      showDashboard();
+    } else {
+      msg.textContent = "ভুল PIN দিয়েছেন। ডিফল্ট PIN হলো 1965।";
+      msg.classList.remove("hidden");
+    }
+  }
+
+  function lockAdmin() {
+    sessionStorage.removeItem("grtl_admin_auth");
+    document.getElementById("pinInput").value = "";
+    document.getElementById("adminDashboard").classList.add("hidden");
+    document.getElementById("lockBtn").classList.add("hidden");
+    document.getElementById("loginCard").classList.remove("hidden");
+  }
+
+  function showDashboard() {
+    document.getElementById("loginCard").classList.add("hidden");
+    document.getElementById("adminDashboard").classList.remove("hidden");
+    document.getElementById("lockBtn").classList.remove("hidden");
+    document.getElementById("sheetWebAppUrl").value = localStorage.getItem("grtl_sheet_url") || "";
+    refreshAll();
+  }
+
+  function getAppsDb() {
+    return JSON.parse(localStorage.getItem("grtl_applications") || "{}");
+  }
+
+  function saveAppsDb(db) {
+    localStorage.setItem("grtl_applications", JSON.stringify(db));
+  }
+
+  function getAirDb() {
+    return JSON.parse(localStorage.getItem("grtl_air_tickets") || "{}");
+  }
+
+  function refreshAll() {
+    const apps = Object.values(getAppsDb());
+    const air = Object.values(getAirDb());
+    document.getElementById("statTotalApps").textContent = apps.length;
+    document.getElementById("statApproved").textContent = apps.filter(a => (a.stageIndex || 0) >= 3).length;
+    document.getElementById("statAirTickets").textContent = air.length;
+    renderApplications();
+    renderAirTickets();
+  }
+
+  function saveAdminApp(e) {
+    e.preventDefault();
+    const tid = document.getElementById("admTid").value.trim().toUpperCase();
+    const db = getAppsDb();
+    const existing = db[tid] || {};
+    const stageIndex = parseInt(document.getElementById("admStage").value, 10) || 0;
+
+    db[tid] = {
+      trackingId: tid,
+      fullName: document.getElementById("admName").value.trim(),
+      mobile: document.getElementById("admMobile").value.trim(),
+      email: existing.email || "",
+      address: existing.address || "",
+      passportNo: document.getElementById("admPassport").value.trim().toUpperCase(),
+      passportExpiry: existing.passportExpiry || "",
+      country: document.getElementById("admCountry").value.trim(),
+      visaType: document.getElementById("admCategory").value.trim(),
+      travelDate: document.getElementById("admTravelDate").value || existing.travelDate || "N/A",
+      filesList: existing.filesList || [],
+      stageIndex,
+      status: stagesList[stageIndex],
+      submittedAt: existing.submittedAt || new Date().toLocaleString()
+    };
+
+    saveAppsDb(db);
+    clearAdminForm();
+    refreshAll();
+  }
+
+  function editApp(tid) {
+    const rec = getAppsDb()[tid];
+    if (!rec) return;
+    document.getElementById("admTid").value = rec.trackingId;
+    document.getElementById("admName").value = rec.fullName || "";
+    document.getElementById("admMobile").value = rec.mobile || "";
+    document.getElementById("admPassport").value = rec.passportNo || "";
+    document.getElementById("admCountry").value = rec.country || "";
+    document.getElementById("admCategory").value = rec.visaType || "Work Permit";
+    document.getElementById("admTravelDate").value = rec.travelDate && rec.travelDate !== "N/A" ? rec.travelDate : "";
+    document.getElementById("admStage").value = String(rec.stageIndex || 0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function quickStage(tid, stageIndex) {
+    const db = getAppsDb();
+    if (!db[tid]) return;
+    db[tid].stageIndex = stageIndex;
+    db[tid].status = stagesList[stageIndex];
+    saveAppsDb(db);
+    refreshAll();
+  }
+
+  function deleteApp(tid) {
+    const db = getAppsDb();
+    delete db[tid];
+    saveAppsDb(db);
+    refreshAll();
+  }
+
+  function clearAdminForm() {
+    document.getElementById("adminAppForm").reset();
+    document.getElementById("admCategory").value = "Work Permit";
+  }
+
+  function renderApplications() {
+    const q = (document.getElementById("appSearch")?.value || "").trim().toLowerCase();
+    const list = Object.values(getAppsDb()).filter(r =>
+      !q ||
+      (r.trackingId || "").toLowerCase().includes(q) ||
+      (r.fullName || "").toLowerCase().includes(q) ||
+      (r.passportNo || "").toLowerCase().includes(q) ||
+      (r.country || "").toLowerCase().includes(q)
+    );
+
+    const wrap = document.getElementById("applicationsList");
+    if (!list.length) {
+      wrap.innerHTML = `<div class="card-soft" style="font-size:12px; color:var(--ink-muted);">কোনো ভিসা আবেদন পাওয়া যায়নি।</div>`;
+      return;
+    }
+
+    wrap.innerHTML = list.map(r => {
+      const idx = r.stageIndex || 0;
+      const docsText = (r.filesList && r.filesList.length)
+        ? r.filesList.map(f => `${f.label} (${f.name})`).join(", ")
+        : "None";
+      return `
+        <div class="app-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong style="font-size:15px; color:var(--exec-navy);">${r.trackingId}</strong> — <strong>${r.fullName}</strong>
+              <span class="badge-gold" style="margin-left:6px;">${stagesList[idx]}</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-gold" onclick="editApp('${r.trackingId}')">Edit</button>
+              <button class="btn btn-red" onclick="deleteApp('${r.trackingId}')">Delete</button>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--ink-muted); margin-top:6px;">
+            <strong>Passport:</strong> ${r.passportNo} | <strong>Country:</strong> ${r.country} (${r.visaType}) | <strong>Mobile:</strong> ${r.mobile || "N/A"}<br>
+            <strong>Travel Date:</strong> ${r.travelDate || "N/A"} | <strong>Docs:</strong> ${docsText}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+            ${stagesList.map((st, i) => `
+              <button class="btn ${i === idx ? "btn-navy" : "btn-light"}" onclick="quickStage('${r.trackingId}', ${i})">${i + 1}. ${st}</button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderAirTickets() {
+    const list = Object.values(getAirDb());
+    const wrap = document.getElementById("airTicketsList");
+    if (!list.length) {
+      wrap.innerHTML = `<div class="card-soft" style="font-size:12px; color:var(--ink-muted);">কোনো এয়ার টিকিটের অনুরোধ পাওয়া যায়নি।</div>`;
+      return;
+    }
+    wrap.innerHTML = list.map(t => `
+      <div class="app-item">
+        <strong style="color:var(--exec-navy);">${t.ticketId}</strong> — <strong>${t.passenger}</strong> (${t.phone})
+        <div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">
+          <strong>Route:</strong> ${t.fromCity} ➔ ${t.toCity} | <strong>Trip:</strong> ${t.tripType} | <strong>Departure:</strong> ${t.depDate} | <strong>Pax:</strong> ${t.passengers}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function saveSheetUrl() {
+    const url = document.getElementById("sheetWebAppUrl").value.trim();
+    localStorage.setItem("grtl_sheet_url", url);
+    const msg = document.getElementById("sheetSyncMsg");
+    msg.className = "msg-ok";
+    msg.textContent = "Google Apps Script Web App URL সেভ হয়েছে।";
+    msg.classList.remove("hidden");
+  }
+
+  async function syncAppsToSheet() {
+    const url = (document.getElementById("sheetWebAppUrl").value || localStorage.getItem("grtl_sheet_url") || "").trim();
+    const msg = document.getElementById("sheetSyncMsg");
+    if (!url) {
+      msg.className = "msg-err";
+      msg.textContent = "আগে Google Apps Script Web App URL দিন এবং Save URL চাপুন।";
+      msg.classList.remove("hidden");
+      return;
+    }
+    try {
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "GLOBAL RECRUITMENT & TRAVELS LTD. (RL-1965)",
+          applications: Object.values(getAppsDb()),
+          airTickets: Object.values(getAirDb())
+        })
+      });
+      msg.className = "msg-ok";
+      msg.textContent = "ডেটা Google Apps Script endpoint-এ পাঠানো হয়েছে। Google Sheet-এ নতুন রো এসেছে কি না যাচাই করুন।";
+      msg.classList.remove("hidden");
+    } catch (err) {
+      msg.className = "msg-err";
+      msg.textContent = "সিঙ্ক করতে সমস্যা হয়েছে: " + err.message;
+      msg.classList.remove("hidden");
+    }
+  }
+
+  function updateAdminPin() {
+    const np = document.getElementById("newPinInput").value.trim();
+    const msg = document.getElementById("pinChangeMsg");
+    if (np.length < 4) {
+      msg.className = "msg-err";
+      msg.textContent = "অন্তত ৪ ডিজিটের একটি PIN দিন।";
+      msg.classList.remove("hidden");
+      return;
+    }
+    localStorage.setItem("grtl_admin_pin", np);
+    document.getElementById("newPinInput").value = "";
+    msg.className = "msg-ok";
+    msg.textContent = "নতুন Admin PIN সেভ হয়েছে।";
+    msg.classList.remove("hidden");
+  }
+
+  if (sessionStorage.getItem("grtl_admin_auth") === "1") {
+    showDashboard();
+  }
+</script>
+</body>
+</html>
